@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaxmat o'yinlari arxivi</title>
+<meta name="description" content="Tarixiy va jonli shaxmat o'yinlarini doskada ko'rish: har yurish vaqti, vaqt nazorati, reytinglar, Stockfish bahosi va o'zbek shaxmatchilari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Shaxmat o'yinlari arxivi</h1>
+    <p>Tarixiy va jonli partiyalar: har yurishga sarflangan vaqt, vaqt nazorati, reytinglar va Stockfish bahosi bilan.</p>
+  </div>
+  <nav class="tabs" aria-label="Bo'limlar">
+    <a href="#arxiv" data-v="arxiv">O'yinlar</a>
+    <a href="#efirlar" data-v="efirlar">Turnirlar (Lichess)</a>
+    <a href="#uzbek" data-v="uzbek">O'zbek shaxmatchilari</a>
+    <a href="#" id="openImport" role="button">PGN yuklash</a>
+  </nav>
+</header>
+
+<div class="view" id="v-arxiv">
+<main>
+  <aside class="card list" aria-label="O'yinlar ro'yxati">
+    <input id="q" type="search" placeholder="Qidirish: o'yinchi, turnir, debyut…" aria-label="Qidirish">
+    <div class="chips" id="cats"></div>
+    <select id="who" aria-label="Shaxmatchi bo'yicha"></select>
+    <select id="eco" aria-label="Debyut guruhi bo'yicha">
+      <option value="">Barcha debyutlar</option>
+      <option value="A">A: flang debyutlari (1.c4, 1.Nf3 va boshqalar)</option>
+      <option value="B">B: yarim ochiq o'yinlar (1.e4, e5 dan boshqa javob)</option>
+      <option value="C">C: ochiq o'yinlar (1.e4 e5) va fransuz himoyasi</option>
+      <option value="D">D: yopiq o'yinlar (1.d4 d5), Gryunfeld</option>
+      <option value="E">E: hind himoyalari (1.d4 Nf6)</option>
+    </select>
+    <div class="count" id="count"></div>
+    <ul id="games"></ul>
+  </aside>
+  <section class="stage">
+    <div class="card pl" id="top"></div>
+    <div class="stagerow">
+      <div id="evalbar" aria-label="Stockfish bahosi"><i></i><b></b></div>
+      <div class="boardwrap"><div id="board" role="img" aria-label="Shaxmat doskasi"></div></div>
+    </div>
+    <div class="card pl" id="bot"></div>
+    <div class="controls">
+      <button id="bFirst" aria-label="Boshiga">⏮</button>
+      <button id="bPrev" aria-label="Oldingi yurish">◀</button>
+      <button id="bPlay" class="play">▶ Avto</button>
+      <button id="bNext" aria-label="Keyingi yurish">▶</button>
+      <button id="bLast" aria-label="Oxiriga">⏭</button>
+      <button id="bFlip" aria-label="Doskani aylantirish">⇅</button>
+      <label>Tezlik <select id="speed"><option value="2500">sekin</option><option value="1300" selected>o'rta</option><option value="600">tez</option><option value="real">real vaqt ×60</option></select></label>
+    </div>
+    <div class="mat" id="mat"></div>
+    <div class="card eng">
+      <label><input type="checkbox" id="engOn"> Stockfish bahosi</label>
+      <span class="ev" id="ev"></span><span class="pv" id="pv"></span>
+      <button class="more" id="analyze">Butun o'yinni tahlil qilish</button>
+    </div>
+    <div class="card box" style="width:min(100%,680px)" id="anBox" hidden>
+      <h2>O'yin davomidagi baho</h2>
+      <div class="ofig"><svg id="evchart" role="img" aria-label="Baho grafigi"></svg></div>
+      <p class="note" id="anNote"></p>
+    </div>
+  </section>
+  <aside class="info">
+    <div class="card box" id="meta"></div>
+    <div class="card box">
+      <h2>Har yurishga sarflangan vaqt</h2>
+      <div class="fig"><svg id="chart" role="img" aria-label="Yurishlarga sarflangan vaqt diagrammasi"></svg></div>
+      <p class="note" id="chartNote"></p>
+    </div>
+    <div class="card box"><h2>Yozuv blanki</h2><div id="moves"></div></div>
+  </aside>
+</main>
+</div>
+
+<div class="view" id="v-efirlar"><div class="wrap">
+  <div class="card box">
+    <h2>Lichess'dagi rasmiy turnir efirlari</h2>
+    <p class="note">Jahon chempionatlari, olimpiadalar va FIDE turnirlari o'yinlari soat yozuvlari ([%clk]) bilan. Turnirni tanlasangiz, barcha o'yinlari "O'yinlar" bo'limiga qo'shiladi.</p>
+    <form class="srch" id="bsForm"><input id="bsQ" type="search" placeholder="Masalan: World Championship 2024, Olympiad, Tata Steel" aria-label="Turnir qidirish"><button>Qidirish</button></form>
+    <div class="chips" id="presets" style="margin-top:10px"></div>
+    <div class="status" id="bsStatus"></div>
+    <div class="bc" id="bsList"></div>
+  </div>
+</div></div>
+
+<div class="view" id="v-uzbek"><div class="wrap">
+  <div class="card box">
+    <div class="uzhero"></div>
+    <h2>O'zbek shaxmatchilari</h2>
+    <p class="note">O'zbekiston terma jamoasi 2022-yil Chennayda va 2026-yil Samarqandda Shaxmat olimpiadasi g'olibi bo'ldi. Quyidagi tugmalar bilan o'sha turnirlar o'yinlarini yuklang.</p>
+    <div class="chips" id="uzPresets" style="margin-top:10px"></div>
+    <div class="status" id="uzStatus"></div>
+  </div>
+  <div class="uzgrid" id="uzList"></div>
+</div></div>
+
+<footer>
+  Manbalar: o'yinlar Lichess broadcast API (ochiq ma'lumot) va tekshirilgan tarixiy PGN'lardan; rasmlar Wikipedia / Wikimedia Commons'dan, har biri muallifi va litsenziyasi fayl sahifasida; reyting tarixi Wikidata'dan (CC0); debyut nomlari lichess-org/chess-openings (CC0). Dvijok: Stockfish 19 (stockfish.js, GPL-3.0). Doska mantiqi: chess.js (BSD-2). "Namuna" o'yinidagi soat vaqtlari faqat imkoniyatni ko'rsatish uchun o'ylab topilgan.
+</footer>
+<div id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+<script src="js/chess.js"></script>
+<script src="js/players.js"></script>
+<script src="js/games-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
