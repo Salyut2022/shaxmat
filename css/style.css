@@ -142,3 +142,7 @@ nav.tabs a[aria-current=page]{background:#f1f5ef;color:var(--felt)}
 #board{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;height:auto}
 .sq{aspect-ratio:1/1;min-width:0;min-height:0;overflow:hidden;font-size:clamp(18px,10.5cqw,64px);padding:0}
 .pc{display:block;line-height:1;height:1em}
+
+/* Kataklar: mutlaq joylashuv, har biri aniq 1/8 */
+#board{display:block!important;position:relative;width:100%;aspect-ratio:1/1;height:auto}
+#board .sq{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center;aspect-ratio:auto}

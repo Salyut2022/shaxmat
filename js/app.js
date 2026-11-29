@@ -136,7 +136,7 @@ function renderBoard(){const g=GAMES[cur];const pl=ensurePlies(g);const fen=curF
   const last=ply?pl[ply-1]:null;const turnW=fen.split(' ')[1]==='w';let html='';
   for(let ri=0;ri<8;ri++)for(let fi=0;fi<8;fi++){const r=flip?7-ri:ri,f=flip?7-fi:fi;const sq='abcdefgh'[f]+(8-r);const pc=grid[r][f];
     const isK=pc&&last?.chk&&pc===(turnW?'K':'k');
-    html+=`<div class="sq ${(r+f)%2?'d':'l'}${last&&(sq===last.from||sq===last.to)?' mv':''}${isK?' chk':''}">${pc?`<span class="pc ${pc===pc.toUpperCase()?'w':'b'}">${PIECE[pc.toLowerCase()]}</span>`:''}${fi===7?`<span class="coord r" style="left:auto;right:3px">${8-r}</span>`:''}${ri===7?`<span class="coord f" style="left:3px;right:auto">${'abcdefgh'[f]}</span>`:''}</div>`}
+    html+=`<div style="left:${fi*12.5}%;top:${ri*12.5}%" class="sq ${(r+f)%2?'d':'l'}${last&&(sq===last.from||sq===last.to)?' mv':''}${isK?' chk':''}">${pc?`<span class="pc ${pc===pc.toUpperCase()?'w':'b'}">${PIECE[pc.toLowerCase()]}</span>`:''}${fi===7?`<span class="coord r" style="left:auto;right:3px">${8-r}</span>`:''}${ri===7?`<span class="coord f" style="left:3px;right:auto">${'abcdefgh'[f]}</span>`:''}</div>`}
   $('#board').innerHTML=html;
   const val={p:1,n:3,b:3,r:5,q:9,k:0};let d=0;for(const row of grid)for(const c of row)if(c)d+=(c===c.toUpperCase()?1:-1)*val[c.toLowerCase()];
   $('#mat').textContent=`Yurish ${Math.ceil(ply/2)} / ${Math.ceil(pl.length/2)}`+(last?` · ${Math.ceil(ply/2)}${ply%2?'.':'…'} ${last.san}`:'')+' · Material: '+(d===0?'teng':(d>0?'oqlar +':'qoralar +')+Math.abs(d));
@@ -355,5 +355,8 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 renderCats();renderWho();
 const first=GAMES.findIndex(g=>g.cat==='wch'&&g.h.Date>'2000');load(first<0?0:first);
 show(location.hash.slice(1)||'arxiv');
+(async()=>{if(view!=='arxiv')return;try{const d=await getJSON('https://lichess.org/api/broadcast/top?page=1');
+  const it=[...(d.active||[]),...(d.past?.currentPageResults||[])].find(x=>/world (chess )?championship/i.test(x.tour?.name||'')&&!/women|junior|senior|rapid|blitz|amateur|youth|cadet|school/i.test(x.tour?.name||''));
+  if(it&&view==='arxiv'&&ply===0)await loadTour(it.tour.id,{set className(_){},set textContent(_){}})}catch(_){}})();
 loadOpenings();
 }
