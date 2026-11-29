@@ -137,3 +137,8 @@ nav.tabs a[aria-current=page]{background:#f1f5ef;color:var(--felt)}
 .uzc>span,.uzc>img{grid-row:span 1}
 .modal .ph h3{overflow-wrap:anywhere}
 .rfig.off{display:none}
+/* Kataklar doim bir xil o'lchamda */
+.boardwrap{container-type:inline-size}
+#board{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;height:auto}
+.sq{aspect-ratio:1/1;min-width:0;min-height:0;overflow:hidden;font-size:clamp(18px,10.5cqw,64px);padding:0}
+.pc{display:block;line-height:1;height:1em}
