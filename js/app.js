@@ -51,6 +51,10 @@ function tcParse(tc){if(!tc||tc==='-'||tc==='?')return null;
   const s=tc.split(':').map(x=>{const m=x.match(/^(?:(\d+)\/)?(\d+)(?:\+(\d+))?$/);return m?{mv:m[1]?+m[1]:0,t:+m[2],inc:m[3]?+m[3]:0}:null});return s.every(Boolean)&&s.length?s:null}
 function tcDescribe(tc){const s=tcParse(tc);if(!s)return'';const d=x=>x%60?x+' soniya':(x/60)+' daqiqa';
   return s.map((x,i)=>(x.mv?x.mv+' yurishga ':(i?'qolgan o\'yinga ':''))+d(x.t)+(x.inc?' + har yurishga '+x.inc+' soniya':'')).join(', keyin ')}
+function tcFromText(t){if(!t)return null;t=t.toLowerCase();let m;
+  if(m=t.match(/^\s*(\d+)\s*\+\s*(\d+)\s*$/))return (+m[1]*60)+'+'+m[2];
+  if(m=t.match(/(\d+)\s*min(?:utes)?\s*(?:\/|for)\s*(\d+)\s*moves?[^\d]+(\d+)\s*min(?:utes)?/)){const i=t.slice(m.index+m[0].length).match(/(\d+)\s*s(?:ec)?/);return `${m[2]}/${+m[1]*60}:${+m[3]*60}${i?'+'+i[1]:''}`}
+  if(m=t.match(/(\d+)\s*min(?:utes)?[^\d+]*(?:\+\s*(\d+)\s*s)?/))return (+m[1]*60)+(m[2]?'+'+m[2]:'');return null}
 function tcType(g){const f=g.fideTc;if(f==='rapid')return'Tezkor (rapid)';if(f==='blitz')return'Blits';if(f==='standard')return'Klassik';
   const txt=g.h.TC||'';if(/nazoratisiz/i.test(txt))return"O'rtoqlik o'yini (soatsiz)";if(/rapid|tezkor/i.test(txt))return'Tezkor (rapid)';
   const s=tcParse(g.h.TimeControl);if(s){const tot=s[0].t+40*s[0].inc;return tot<600?'Blits':tot<3600?'Tezkor (rapid)':'Klassik'}return'Klassik'}
@@ -141,7 +145,7 @@ function renderBoard(){const g=GAMES[cur];const pl=ensurePlies(g);const fen=curF
   const cb=document.querySelector('#moves button.cur');if(cb)cb.scrollIntoView({block:'nearest'});
   drawChart();drawEvalChart();if($('#engOn').checked)evalPosition()}
 function renderMeta(full=true){const g=GAMES[cur],h=g.h;const pl=ensurePlies(g);
-  const desc=tcDescribe(h.TimeControl);const tcs=[h.TC,g.tcText&&!h.TC?g.tcText:'',!h.TC&&desc?desc:''].filter(Boolean).join(' · ')||(h.TimeControl?'PGN: '+h.TimeControl:'Ma\'lumot yo\'q');
+  const desc=tcDescribe(h.TimeControl);const tcs=h.TC||desc||g.tcText||(h.TimeControl?'PGN: '+h.TimeControl:'Ma\'lumot yo\'q');
   $('#meta').innerHTML=`${h.Nick?`<p class="nick">${esc(h.Nick)}</p>`:''}<h2>${esc(h.Event||'O\'yin')}</h2><dl>
   <dt>Turi</dt><dd><span class="tag">${esc(CATS[g.cat]||g.cat)}</span></dd>
   <dt>Sana</dt><dd>${esc((h.Date||'?').replace(/\.\?\?/g,''))}${h.Round&&h.Round!=='?'?' · '+esc(h.Round)+'-tur':''}</dd>
@@ -303,7 +307,7 @@ async function loadTour(id,stEl){if(TOURS[id]){openTour(id);return}stEl.classNam
     for(const [k,v] of Object.entries(info.photos||{})){const src=v?.medium||v?.small||v?.url||(typeof v==='string'?v:null);if(src)PHOTOS[norm(k)]={src,credit:v.credit||'Lichess'}}
     stEl.textContent='O\'yinlar yuklanmoqda (katta turnirlarda biroz vaqt oladi)…';
     const pgn=await getText(`https://lichess.org/api/broadcast/${id}.pgn`);const gs=parsePGN(pgn).filter(g=>g.toks.length);
-    const c=tourCat(t.name||'');gs.forEach(g=>{g.cat=c;g.tour=id;g.tcText=t.info?.tc||'';g.fideTc=t.info?.fideTc||'';g.location=t.info?.location||'';g.tourUrl=g.h.GameURL||t.url;if(!g.h.Event||g.h.Event==='?')g.h.Event=t.name;computeThink(g);nameOpening(g)});
+    const c=tourCat(t.name||'');gs.forEach(g=>{if(!g.h.TimeControl){const tt=tcFromText(t.info?.tc);if(tt)g.h.TimeControl=tt}g.cat=c;g.tour=id;g.tcText=t.info?.tc||'';g.fideTc=t.info?.fideTc||'';g.location=t.info?.location||'';g.tourUrl=g.h.GameURL||t.url;if(!g.h.Event||g.h.Event==='?')g.h.Event=t.name;computeThink(g);nameOpening(g)});
     TOURS[id]={name:t.name,n:gs.length};GAMES=GAMES.concat(gs);stEl.textContent=`${gs.length} ta o'yin qo'shildi.`;renderWho();openTour(id)}
   catch(e){stEl.className='status err';stEl.textContent='Yuklab bo\'lmadi ('+e.message+'). Keyinroq qayta urinib ko\'ring.'}}
 function openTour(id){tourF=id;cat='all';shown=150;$('#q').value='';$('#who').value='';renderCats();show('arxiv');const f=filtered();if(f.length)load(f[0][1]);else renderList()}
