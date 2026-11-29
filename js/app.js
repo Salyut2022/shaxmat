@@ -126,7 +126,7 @@ function renderList(){const f=filtered();$('#count').textContent=f.length+' ta o
 function eloAt(g,side){const e=g.h[side+'Elo'];const y=+(g.h.Date||'').slice(0,4);if(e&&e!=='?'&&e!=='0'&&e!=='-')return e;if(y&&y<1971)return 'FIDE reytingi hali yo\'q edi';return 'noma\'lum'}
 function strip(side){const g=GAMES[cur],name=g.h[side],pl=ensurePlies(g);
   let clk=null;for(let i=ply-1;i>=0;i--){if((i%2===0)===(side==='White')&&pl[i].clk!=null){clk=pl[i].clk;break}}
-  if(clk==null&&g.hasClk){clk=tcParse(g.h.TimeControl)?.[0]?.t??null}
+  if(clk==null&&g.hasClk){clk=tcParse(g.h.TimeControl)?.[0]?.t??(pl.find((x,i)=>(i%2===0)===(side==='White')&&x.clk!=null)?.clk??null)}
   const toMove=(ply%2===0)===(side==='White')&&ply<pl.length;const t=g.h[side+'Title'];
   return `${photoHTML(name,1,g.h[side+'FideId'])}<div><button class="nm" data-side="${side}">${t?`<span class="tag">${esc(t)}</span>`:''}${esc(nm(name))}</button><div class="meta">${side==='White'?'Oqlar':'Qoralar'} · Reyting: ${esc(eloAt(g,side))}</div></div>
   <div class="clk ${g.hasClk?(toMove?'on':''):'na'}">${g.hasClk?(clk!=null?fmt(clk):'—'):'soat yozuvi yo\'q'}</div>`}
@@ -307,7 +307,7 @@ async function loadTour(id,stEl){if(TOURS[id]){openTour(id);return}stEl.classNam
     for(const [k,v] of Object.entries(info.photos||{})){const src=v?.medium||v?.small||v?.url||(typeof v==='string'?v:null);if(src)PHOTOS[norm(k)]={src,credit:v.credit||'Lichess'}}
     stEl.textContent='O\'yinlar yuklanmoqda (katta turnirlarda biroz vaqt oladi)…';
     const pgn=await getText(`https://lichess.org/api/broadcast/${id}.pgn`);const gs=parsePGN(pgn).filter(g=>g.toks.length);
-    const c=tourCat(t.name||'');gs.forEach(g=>{if(!g.h.TimeControl){const tt=tcFromText(t.info?.tc);if(tt)g.h.TimeControl=tt}g.cat=c;g.tour=id;g.tcText=t.info?.tc||'';g.fideTc=t.info?.fideTc||'';g.location=t.info?.location||'';g.tourUrl=g.h.GameURL||t.url;if(!g.h.Event||g.h.Event==='?')g.h.Event=t.name;computeThink(g);nameOpening(g)});
+    const c=tourCat(t.name||'');gs.forEach(g=>{if(!g.h.TimeControl){const tt=tcFromText(t.info?.tc);if(tt)g.h.TimeControl=tt}g.cat=c;g.tour=id;g.tcText=t.info?.tc||'';g.fideTc=t.info?.fideTc||'';g.location=t.info?.location||'';g.tourUrl=g.h.GameURL||t.url;if(t.name)g.h.Event=t.name;computeThink(g);nameOpening(g)});
     TOURS[id]={name:t.name,n:gs.length};GAMES=GAMES.concat(gs);stEl.textContent=`${gs.length} ta o'yin qo'shildi.`;renderWho();openTour(id)}
   catch(e){stEl.className='status err';stEl.textContent='Yuklab bo\'lmadi ('+e.message+'). Keyinroq qayta urinib ko\'ring.'}}
 function openTour(id){tourF=id;cat='all';shown=150;$('#q').value='';$('#who').value='';renderCats();show('arxiv');const f=filtered();if(f.length)load(f[0][1]);else renderList()}

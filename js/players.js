@@ -55,5 +55,5 @@ const P = {
 "Vakhidov, Jakhongir":{n:"Jahongir Vohidov",c:"O'zbekiston",uz:1,t:"Grossmeyster",w:"Jakhongir_Vakhidov",a:["Vakhidov, Jahongir"],ach:["2022: Chennay olimpiadasi oltini, 4-doskada oltin"]},
 "Madaminov, Mukhiddin":{n:"Muhiddin Madaminov",c:"O'zbekiston",uz:1,t:"Grossmeyster",w:"Mukhiddin_Madaminov",ach:["2026: Samarqand olimpiadasi oltini"]}
 };
-const UZ_PRESETS=[["46th Chess Olympiad","Samarqand olimpiadasi 2026"],["44th Chess Olympiad","Chennay olimpiadasi 2022"],["UzChess Cup","UzChess Cup"],["Tashkent","Toshkent turnirlari"]];
-const PRESETS=[["World Championship","Jahon chempionati"],["Candidates","Nomzodlar turniri"],["Olympiad","Olimpiadalar"],["World Cup","Jahon kubogi"],["Tata Steel","Tata Steel"],["Norway Chess","Norway Chess"],["World Rapid","Tezkor (rapid) JCh"],["World Blitz","Blits JCh"]];
+const UZ_PRESETS=[["Olympiad Samarkand 2026 Open","Samarqand olimpiadasi 2026"],["44th Chess Olympiad 2022 Open","Chennay olimpiadasi 2022"],["UzChess Cup","UzChess Cup"],["Uzbekistan","O'zbekistondagi turnirlar"]];
+const PRESETS=[["World Championship","Jahon chempionati"],["Candidates","Nomzodlar turniri"],["Chess Olympiad","Olimpiadalar"],["World Cup","Jahon kubogi"],["Tata Steel","Tata Steel"],["Norway Chess","Norway Chess"],["World Rapid","Tezkor (rapid) JCh"],["World Blitz","Blits JCh"]];
